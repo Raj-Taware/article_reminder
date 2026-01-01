@@ -1,0 +1,53 @@
+name: Article Reminder
+
+on:
+  schedule:
+    # Check for new articles every 20 minutes
+    - cron: '*/20 * * * *'
+    # Send reminder every Friday at 12:00 UTC (approx 17:30 IST)
+    - cron: '0 12 * * 5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Determine Action
+        id: get_action
+        run: |
+          # If triggered by Friday schedule, send reminder. Otherwise check inbox.
+          if [ "${{ github.event.schedule }}" == "0 12 * * 5" ]; then
+            echo "action=send" >> $GITHUB_OUTPUT
+          else
+            echo "action=check" >> $GITHUB_OUTPUT
+          fi
+        shell: bash
+
+      - name: Run Script
+        env:
+          # GitHub Secrets must be set in the repo settings
+          EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+        run: |
+          python main.py --action ${{ steps.get_action.outputs.action }}
+
+      - name: Commit changes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Update articles.json [skip ci]"
+          file_pattern: articles.json
