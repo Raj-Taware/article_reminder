@@ -11,7 +11,7 @@ A simple automation to manage your reading list via email.
    ```
 3. **Configure Email**:
    - Open `.env` file.
-   - `EMAIL_ADDRESS`: Already set to `rajmtaware@gmail.com`.
+   - `EMAIL_ADDRESS`: Your Gmail address.
    - `EMAIL_PASSWORD`: **You must generate an App Password**.
      - Go to [Google Account Security](https://myaccount.google.com/security).
      - Enable 2-Step Verification if not already on.
@@ -34,7 +34,7 @@ This project is configured to run automatically on GitHub.
 1.  **Push to GitHub**: Upload this code to a new valid GitHub repository.
 2.  **Add Secrets**:
     - Go to **Settings > Secrets and variables > Actions**.
-    - Add `EMAIL_ADDRESS`: `rajmtaware@gmail.com`
+    - Add `EMAIL_ADDRESS`: Your Gmail address
     - Add `EMAIL_PASSWORD`: Your App Password.
 3.  **Enable Actions**: Go to the **Actions** tab and ensure workflows are enabled.
 4.  **Done!**
@@ -44,7 +44,7 @@ This project is configured to run automatically on GitHub.
 
 ## Functional Usage
 1. **Add Articles**:
-   - Send an email to **rajmtaware@gmail.com**.
+   - Send an email to your configured Gmail address.
    - **Subject**: `Add Article`.
    - **Body**: Paste any number of URLs.
    - The script will extract all links found in the email body.
@@ -55,7 +55,7 @@ This project is configured to run automatically on GitHub.
 
 3. **Mark as Read**:
    - To remove an article from your list:
-   - Send an email to **rajmtaware@gmail.com**.
+   - Send an email to your configured Gmail address.
    - **Subject**: `Mark Read`.
    - **Body**: Paste the URL(s) you have finished reading.
    - They will be removed from the next weekly reminder.
